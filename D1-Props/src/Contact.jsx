@@ -1,7 +1,12 @@
 import React from 'react'
 
-const Contact = (props) => {
-  console.log(props.width)
+const Contact = ({chacha,width}) => {
+  // console.log(props.width)
+
+  // console.log(width,chacha)
+  chacha();
+
+
   return (
     <div>
       <h1>Contact</h1>
