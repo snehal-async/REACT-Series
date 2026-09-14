@@ -6,7 +6,7 @@ const App = () => {
   return (
     <div>
       {About()}
-      <Contact />
+      <Contact width="200" />
     </div>
   )
 }
