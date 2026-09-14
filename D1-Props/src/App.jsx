@@ -11,7 +11,11 @@ const App = () => {
   return (
     <div>
       <About />
-      <Contact width="200" data="some data" figure="square" chacha={fn} />
+      <Contact 
+        width="200" 
+        data="some data" 
+        figure="square" 
+        chacha={fn} />
     </div>
   )
 }
