@@ -10,7 +10,7 @@ const App = () => {
 
   return (
     <div>
-      {About()}
+      <About />
       <Contact width="200" data="some data" figure="square" chacha={fn} />
     </div>
   )
