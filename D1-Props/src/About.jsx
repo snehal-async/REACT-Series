@@ -1,11 +1,14 @@
 import React from 'react'
+import Contact from './Contact.jsx'
 
-const About = (param) => {
-  console.log(param)
+const About = ({data}) => {
+  console.log(data)
   return (
     <>
-    <About data="pintu" />
+    <About/>
     <h1>About</h1>
+
+    <Contact data = {data} />
    </>
   )
 }
