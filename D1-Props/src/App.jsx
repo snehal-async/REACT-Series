@@ -5,8 +5,8 @@ const App = () => {
   return (
     <div>
       <h1>Welcome to my website</h1>
-      {About("hello")}
-      <Contact />
+      {About()}
+      <Contact width="200" />
     </div>
   )
 }

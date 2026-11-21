@@ -1,11 +1,8 @@
 import React from 'react'
 
-const Contact = () => {
-  return (
-    <div>
-      <h1>Conntact</h1>
-    </div>
-  )
+const Contact = (props) => {
+  console.log(props.width)   //Props passing parent App.jsx to children
+  return <h1>Contact</h1>;
 }
 
 export default Contact
