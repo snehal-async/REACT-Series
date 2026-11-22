@@ -8,7 +8,7 @@ const About = ({data}) => {
     <About/>
     <h1>About</h1>
 
-    <Contact data = {data} />
+    {/* <Contact data = {data} /> */}
    </>
   )
 }
