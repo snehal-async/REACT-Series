@@ -1,6 +1,6 @@
 import React from 'react'
-import About from './components/About';
-import Contact from './components/Contact';
+import About from './components/About/About';
+import Contact from './components/Contact/Contact';
 
 const App = () => {
   let getDataFromChild = (data) => {

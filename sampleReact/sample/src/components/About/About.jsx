@@ -1,5 +1,5 @@
 import React from 'react'
-import Contact from '../components/Contact.jsx';
+import Contact from '../Contact/Contact.jsx';
 
 const About = ({fn}) => {
   return (
