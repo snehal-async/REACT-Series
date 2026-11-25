@@ -9,6 +9,9 @@ const App = () => {
     skills:"Smart",
   });
 
+  let [arr, setArr] = useState(["Rahul","Bhavya","Sneha","Sachin","Rohit"]);
+  console.log(arr)
+
   return (
     <div className="text-center">
       <h1>Welcome {count}</h1>
@@ -28,6 +31,12 @@ const App = () => {
         setObj({...obj, name:"Rohit", age:70, cat:70});
       }}
       >Change name and age</button>
+
+      <button className='text-xl text-blue-800 border-2 rounded-2xl p-2 m-4 hover:bg-red-900 hover:text-amber-50'
+       onClick={()=>{
+        arr[2] = "Preeti";
+        setArr([...arr]);
+      }}>Change Array Name</button>
 
     </div>
   )
