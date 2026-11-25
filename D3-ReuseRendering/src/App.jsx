@@ -25,9 +25,9 @@ const App = () => {
       <button className='text-xl text-red-800 border-2 rounded-2xl p-2 m-4 hover:bg-blue-900 hover:text-amber-50'
       
       onClick={()=>{
-        setObj({...obj, age:70});
+        setObj({...obj, name:"Rohit", age:70, cat:70});
       }}
-      >Change age</button>
+      >Change name and age</button>
 
     </div>
   )
