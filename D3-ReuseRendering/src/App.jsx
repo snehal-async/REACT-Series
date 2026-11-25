@@ -2,10 +2,33 @@ import React, { useState } from 'react'
 
 const App = () => {
   let [count, setCount] = useState(0);
+  
+  const [obj, setObj] = useState({
+    name: "John",
+    age: 30,
+    skills:"Smart",
+  });
+
   console.log(count);
   return (
-    <div className="text-center text-amber-600 text-7xlcl">
+    <div className="text-center">
       <h1>Welcome {count}</h1>
+      <h1>Name is- {obj.name}</h1>
+
+
+      <button className='text-xl text-blue-800 border-2 rounded-2xl p-2 m-4 hover:bg-red-900 hover:text-amber-50'
+       onClick={()=>{
+
+      }}>Increment</button>
+      <button className='text-xl text-red-800 border-2 rounded-2xl p-2 m-4 hover:bg-blue-900 hover:text-amber-50'
+      
+      onClick={()=>{
+        obj.name = "Sachin";
+        console.log(obj);
+        setObj(obj);
+      }}
+      >Change name</button>
+
     </div>
   )
 }
