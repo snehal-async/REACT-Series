@@ -9,25 +9,25 @@ const App = () => {
     skills:"Smart",
   });
 
-  console.log(count);
   return (
     <div className="text-center">
       <h1>Welcome {count}</h1>
       <h1>Name is- {obj.name}</h1>
+      <h2>Age is- {obj.age}</h2>
 
 
       <button className='text-xl text-blue-800 border-2 rounded-2xl p-2 m-4 hover:bg-red-900 hover:text-amber-50'
        onClick={()=>{
-
+        setCount(5);
       }}>Increment</button>
+
+
       <button className='text-xl text-red-800 border-2 rounded-2xl p-2 m-4 hover:bg-blue-900 hover:text-amber-50'
       
       onClick={()=>{
-        obj.name = "Sachin";
-        console.log(obj);
-        setObj(obj);
+        setObj({...obj, age:70});
       }}
-      >Change name</button>
+      >Change age</button>
 
     </div>
   )
