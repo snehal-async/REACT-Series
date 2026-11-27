@@ -51,11 +51,11 @@ import ProductCard from '../src/components/ProductCard.jsx'
 
 const App = () => {
   return (
-    <div>
-      <h1>Hello</h1>
+    <div className='h-screen flex felx-col items-center p-4 gap-4'>
+      <h1>Our Products</h1>
       <ProductCard />
     </div>
-  )
-}
+  );
+};
 
 export default App
