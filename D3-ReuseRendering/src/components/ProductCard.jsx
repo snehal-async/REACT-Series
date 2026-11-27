@@ -2,9 +2,11 @@ import React from 'react'
 
 const App = () => {
   return (
-    <div>
-      <div>
-        <img src="https://plus.unsplash.com/premium_photo-1794666527661-9ae12e671039?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+    <div className='w-[15%] h-[40%] border'>
+      <div className='w-full h-[70%]'>
+        <img
+        className='object-cover w-full'
+         src="https://plus.unsplash.com/premium_photo-1794666527661-9ae12e671039?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
         alt="" />
       </div>
       <div>
