@@ -1,9 +1,15 @@
 import React from 'react'
+import About from './components/about.jsx'
+import Contact from './components/contact.jsx'
 
-const App = () => {
+const App = ({hello}) => {
+  console.log(hello);
+  let greet = "good morning !";  
   return (
     <div>
-      
+      <h1 className='text-3xl font-bold underline'>Home</h1>
+      <About data="hello" />
+      <Contact data="hello"/>
     </div>
   )
 }
