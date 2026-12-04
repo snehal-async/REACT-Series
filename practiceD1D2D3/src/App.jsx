@@ -3,8 +3,8 @@ import About from './components/about.jsx'
 import Contact from './components/contact.jsx'
 
 const App = ({hello}) => {
-  console.log(hello);
   let greet = "good morning !";  
+  console.log(greet);
   return (
     <div>
       <h1 className='text-3xl font-bold underline'>Home</h1>
