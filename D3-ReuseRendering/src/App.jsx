@@ -50,9 +50,24 @@ import ProductCard from '../src/components/ProductCard.jsx'
 
 const App = () => {
   return (
-    <div className='h-screen flex felx-col items-center p-4 gap-4'>
+    <div className='h-screen flex flex-col items-center p-4 gap-4'>
       <h1>Our Products</h1>
-      <ProductCard />
+
+      <div className='h-[90%] w-full flex flex-wrap gap-4 justify-center'>
+        <ProductCard />
+        <ProductCard />
+        <ProductCard />
+        <ProductCard />0
+        <ProductCard />
+        <ProductCard />
+        <ProductCard />
+        <ProductCard />
+        <ProductCard />
+        <ProductCard />
+        <ProductCard />
+        
+      </div>
+      
     </div>
   );
 };
