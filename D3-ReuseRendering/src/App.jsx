@@ -309,7 +309,6 @@ let deleteProduct = (id) => {
 
         <div className='h-[90%] w-full flex flex-wrap gap-4'>
         {productArr.map((elem) => {
-
           return <ProductCard 
           key={elem.id} 
           product={elem} 
