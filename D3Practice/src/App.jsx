@@ -1,9 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import ProductCard from './components/productCard.jsx'
 
 const App = () => {
-  const products = 
-    [
+  const [products, setProducts] = useState
+  ([
   {
     "id": 1,
     "title": "Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops",
@@ -244,14 +244,32 @@ const App = () => {
       "count": 145
     }
   }
-];
+]);
 
+const deleteProduct = (id) => {
+   const res = products.filter(products => products.id !== id);
+   setProducts(res);
+}
   return (
-    <div className='flex flex-wrap gap-4 justify-center'>
+    <div className='h-screen flex flex-col gap-4 items-center'>
       <h1>Our Products</h1>
-      <div className='flex flex-wrap gap-4 justify-center'>
+     
+      {products.length === 0 ? (
+        <h1 className='text-2xl font-bold'>No Items...</h1>
 
+      ) : (
+
+        <div className=' flex flex-col justify-center'>
+        {products.map(products => {
+          return <ProductCard
+            key={products.id}
+            product={products}
+            deleteProduct={deleteProduct}
+          />
+        })} 
       </div>
+      )}
+
     </div>
   )
 }
