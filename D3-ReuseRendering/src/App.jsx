@@ -293,8 +293,8 @@ const App = () => {
   }
 ]);
 
-let deleteProduct = (id) => {
-  let res = productArr.filter((elem) => elem.id !== id);
+const deleteProduct = (id) => {
+  const res = productArr.filter((elem) => elem.id !== id);
   setProductArr(res);
 }
 
