@@ -5,7 +5,6 @@ const App = () => {
  console.log("app rendering")
   let [count, setCount] = useState(0);
   console.log(count)
- 
 
   return (
     <div className=' h-screen flex flex-col justify-center items-center bg-blue-300
