@@ -1,0 +1,35 @@
+import React, { useState } from 'react'
+
+const App = () => {
+      const SubmitHandler = (e) => {
+      e.preventDefault();
+      console.log(name);
+      setName("");
+    } 
+
+    const [name, setName] = useState("");
+
+  return (
+    <div className='flex flex-col items-center justify-center h-screen'>
+      <form 
+      onSubmit={(e) => {
+        SubmitHandler(e)
+      }}
+      >
+        <input
+        className='p-4 border-2 border-gray-300 rounded-md'
+         placeholder="Enter your name"
+         required
+         value={name}
+          onChange={(e) => {
+            setName(e.target.value)
+          }}
+         />
+         <button className='bg-blue-500 text-white p-2 rounded-md ml-2' 
+         type="submit">Submit</button>
+      </form>
+    </div>
+  )
+}
+
+export default App
