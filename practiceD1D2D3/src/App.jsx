@@ -10,6 +10,7 @@ const App = ({hello}) => {
       <h1 className='text-3xl font-bold underline'>Home</h1>
       <About data="hello" />
       <Contact data="hello"/>
+
     </div>
   )
 }
