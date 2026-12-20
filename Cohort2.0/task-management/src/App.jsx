@@ -29,6 +29,8 @@ const App = () => {
 
   let data = JSON.parse(localStorage.getItem("Swarup"));
   console.log(data);
+
+
   
   return (
     <div className='flex flex-col justify-center gap-4 bg-blue-900 p-4 m-4'>
@@ -65,17 +67,22 @@ const App = () => {
     </div>
 
     <button className='bg-blue-300 p-3 gap-4 m-4 rounded-xl border-2'>Submit</button>
+
     
     </form>
 
-<div>
-
-  </div>
   {data.map(function(elem, index) {  
       return(
          <div key={index} className="bg-amber-200 p-3 m-2 rounded-xl">
           <h1> {elem.name} </h1>
           <h1> {elem.email} </h1>
+          <button
+          
+          className='bg-blue-300 p-3 gap-4 m-4 rounded-xl border-2'>Update</button>
+    
+          <button
+          
+          className='bg-blue-300 p-3 gap-4 m-4 rounded-xl border-2'>Delete</button>
         </div>
       )
       
