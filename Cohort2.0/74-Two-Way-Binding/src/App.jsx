@@ -1,11 +1,11 @@
 import React, { useState } from 'react'
-
-
 const App = () => {
 
     const [name, setName] = useState("");
 
   const [allUsers,setAllusers] = useState(["Snehal"]);
+
+  
       const SubmitHandler = (e) => {
       e.preventDefault();
       
