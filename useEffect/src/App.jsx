@@ -52,8 +52,6 @@ const App = () => {
   }, [])
 
   //IIFY :- Immediately invoked function call
-  
-
 
   return (
     <div>
@@ -67,7 +65,6 @@ const App = () => {
       <button onClick={()=>{
         setCount( count +1 )
         }}>Increment</button>
-
 
         <div>
           {
