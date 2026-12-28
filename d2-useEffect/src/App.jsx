@@ -35,37 +35,63 @@
 
 // export default App
 
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 
 const App = () => {
 
-  const [cityName, setCityName] = useState({});
+  const [cityName, setCityName] = useState("");
 
   const [weatherData, setWeatherData] = useState(null)
 
   const [coordinates, setCoordinates] = useState(null)
 
-  //This is API which provides coordinates to our city
-  let getCoordinater =async (city) => {
-    let res = await axios.get(`https://geocoding-api.open-meteo.com/v1/search?name=${city}`);
+  const [isLoading, setIsLoading] = useState(false)
 
+  //This is API which provides coordinates to our city
+  let getCoordinates = async (city) => {
+    let res = await axios.get(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${city}`
+    );
+
+    console.log(res.data.results[0]);
      setCoordinates(res.data.results[0]);
   }
 
 //This API is dependant on coordinates
-  const fetchWeatherData = (async () => {
+  const fetchWeatherData = async () => {
     
-    let res = await axios.get(
-      `https://api.open-meteo.com/v1/forecast?latitude=${coordinates?.latitude}longitude=${coordinates?.longitude}&current_weather=true`
-    );
-    console.log("res temperature", res);
+  try {
+      let res = await axios.get(
+        `https://api.open-meteo.com/v1/forecast?latitude=${coordinates?.latitude}&longitude=${coordinates?.longitude}&current_weather=true`
+      );
+      console.log("res temperature", res);
+  
+      setWeatherData(res.data.current_weather.temperature);
+  
+      setIsLoading(false);
 
-  })()
+      
+  } catch (error) {
+    console.log("Error while fetching temperature", error);
+  }
+    finally{
+      setIsLoading(false);
+    }
+  
+  }
+
+  useEffect(() => {
+    if(coordinates) {
+      fetchWeatherData();
+    }
+   }, [coordinates]);
+  
 
   let handleTemperature = () => {
-    getCoordinater(cityName);
-    fetchWeatherData();
+    setWeatherData(null);
+    getCoordinates(cityName);
+    setIsLoading(true);
   };
 
   return (
@@ -82,9 +108,14 @@ const App = () => {
       
       <button
         onClick={handleTemperature}
-      className='p-2 bg-red-700 m-4 rounded border-xl'>Temperature</button>
+      className='p-2 bg-red-700 m-4 rounded border-xl'>
+        Temperature</button>
 
-      {weatherData && <h1 className='text-2xl'>Temprateture is {}</h1>}
+        {isLoading && <h1>Loading Temperature...</h1>}
+
+      {weatherData && <h1 className='text-2xl'>
+        
+        Temprateture is {weatherData}</h1>}
     </div>
   )
 }
