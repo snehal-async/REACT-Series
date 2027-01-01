@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import ProductList from '../Dashboard1/ProductList.jsx'
 
-const Dashboard1 = () => {
+const Dashboard1 = ({setCartItems,setGetClickedProduct}) => {
 
     const [allProducts, setAllProducts] = useState([])
 
@@ -20,6 +20,11 @@ const Dashboard1 = () => {
     }, [])
     
 
+    let handleProductDelte = (product_id) => {
+        let filterProduct = allProducts.filter((elem) => elem.id !== product_id)
+        setAllProducts(filterProduct);
+    }
+
 
   return (
     
@@ -31,7 +36,12 @@ const Dashboard1 = () => {
 
         <div>
             {allProducts.map((elem) => {
-                return <ProductList product={elem}/>;
+                return <ProductList
+                setGetClickedProduct={setGetClickedProduct}
+                key={elem.id}
+                setCartItems={setCartItems}
+                handleProductDelte={handleProductDelte}
+                product={elem}/>;
             })}
         </div>
     </div>
