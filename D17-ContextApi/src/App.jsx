@@ -28,7 +28,8 @@ const App = () => {
         setToggle((prev) => !prev)
       }}
     className=' text-3xl m-4 p-4 text-amber-950 text-blue-800 border-2 rounded '>
-      Go to Users</button>
+      Go to {toggle ? "Home" : "Users"}
+      </button>
 
     
     </div>
